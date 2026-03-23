@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#0c1320">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg">
+<title>Budget Familial — Cédric & Maura</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:#0c1320;color:#dde4ec;min-height:100vh;padding:10px 12px 40px}
+.hdr{text-align:center;padding:16px 0 12px;border-bottom:1px solid #1c2a3e;margin-bottom:12px}
+.hdr h1{font-size:1.35rem;font-weight:700;background:linear-gradient(135deg,#5dade2,#48c9b0);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hdr p{color:#6b7a8d;font-size:.72rem;margin-top:2px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:900px){.g{grid-template-columns:1fr}}
+.sec{background:#151f30;border-radius:10px;border-left:3px solid #5dade2;overflow:hidden;margin-bottom:0}
+.sec-h{display:flex;align-items:center;gap:6px;padding:9px 12px;background:rgba(255,255,255,.015);cursor:pointer;user-select:none}
+.sec-h h2{font-size:.82rem;font-weight:600;flex:1}
+.sec-i{font-size:.95rem}
+.sec-tag{font-size:.6rem;padding:2px 6px;border-radius:6px;font-weight:600}
+.tog{color:#6b7a8d;font-size:.7rem}
+.sec-b{padding:8px 12px 12px}
+.sec-b.hid{display:none}
+.fr{display:flex;align-items:center;justify-content:space-between;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.03);gap:4px;flex-wrap:wrap}
+.fl{font-size:.76rem;color:#9aa8b8;flex:1;min-width:100px}
+.ni{background:#0c1320;border:1px solid rgba(255,255,255,.08);border-radius:5px;color:#dde4ec;font-family:'JetBrains Mono',monospace;font-size:.78rem;padding:4px 6px;width:80px;text-align:right;outline:none}
+.ni:focus{border-color:#5dade2}
+.ni-sm{width:62px;font-size:.72rem}
+.afx{font-size:.68rem;color:#6b7a8d;margin-left:2px}
+.mono{font-family:'JetBrains Mono',monospace;font-weight:500}
+.ref{font-size:.62rem;color:#6b7a8d;background:rgba(93,173,226,.06);padding:2px 6px;border-radius:6px;margin:2px 0 4px;display:inline-block}
+.sep{height:1px;background:rgba(255,255,255,.04);margin:6px 0}
+.cat{font-size:.74rem;color:#9aa8b8;margin-bottom:2px;font-weight:600}
+.tot{display:flex;justify-content:space-between;padding:5px 0;font-weight:700;font-size:.8rem;border-top:2px solid rgba(93,173,226,.2);margin-top:3px;color:#5dade2}
+.sb{background:rgba(0,0,0,.15);border-radius:6px;padding:7px 9px;margin-top:6px}
+.sr{display:flex;justify-content:space-between;padding:2px 0;font-size:.74rem;border-bottom:1px solid rgba(255,255,255,.03)}
+.sr:last-child{border-bottom:none}
+.st{display:flex;justify-content:space-between;padding:4px 0 1px;font-size:.8rem;font-weight:700;border-top:2px solid rgba(93,173,226,.2);margin-top:2px;color:#5dade2}
+.tg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:6px 0}
+.tc{background:rgba(93,173,226,.07);border-radius:5px;padding:6px 4px;text-align:center}
+.tc .tv{font-family:'JetBrains Mono',monospace;font-size:.95rem;font-weight:700;color:#5dade2}
+.tc .tl{font-size:.6rem;color:#6b7a8d;margin-top:1px}
+.ta{background:rgba(72,201,176,.1);border-radius:5px;padding:4px 8px;margin-top:4px;font-size:.72rem;color:#48c9b0;text-align:center}
+.dl-r{display:flex;align-items:flex-end;gap:4px;padding:3px 0;border-bottom:1px solid rgba(255,255,255,.03);flex-wrap:wrap}
+.dl-l{font-size:.6rem;color:#6b7a8d;display:block}
+.dl-f{display:inline-flex;flex-direction:column;gap:1px}
+.dl-txt,.dl-sel{background:#0c1320;border:1px solid rgba(255,255,255,.08);border-radius:4px;color:#dde4ec;font-family:'DM Sans',sans-serif;font-size:.72rem;padding:3px 5px;outline:none;min-width:80px}
+.dl-rm{background:rgba(192,57,43,.12);border:none;color:#e74c3c;border-radius:4px;width:22px;height:22px;cursor:pointer;font-size:.7rem}
+.dl-add{background:rgba(93,173,226,.08);border:1px dashed rgba(93,173,226,.25);color:#5dade2;border-radius:5px;padding:3px 10px;font-size:.7rem;cursor:pointer;margin-top:4px;font-family:'DM Sans',sans-serif}
+.spl{background:rgba(0,0,0,.12);border-radius:8px;padding:10px;margin-top:6px}
+.spl h3{font-size:.78rem;color:#48c9b0;margin-bottom:8px}
+.presets{display:flex;gap:4px;margin-bottom:8px;flex-wrap:wrap}
+.pre{background:rgba(93,173,226,.08);border:1px solid rgba(93,173,226,.15);color:#5dade2;border-radius:5px;padding:3px 8px;font-size:.68rem;cursor:pointer;font-family:'DM Sans',sans-serif}
+.pre:hover{background:rgba(93,173,226,.2)}
+.srow{padding:6px 0;border-bottom:1px solid rgba(255,255,255,.04)}
+.srow:last-of-type{border-bottom:none}
+.s-top{display:flex;align-items:center;gap:5px;margin-bottom:3px}
+.s-lbl{font-size:.74rem;color:#9aa8b8;flex:1}
+.s-tot{font-size:.72rem;color:#6b7a8d;font-family:'JetBrains Mono',monospace}
+.s-ctrl{display:flex;align-items:center;gap:5px}
+.s-w{font-size:.62rem;font-weight:700;color:#6b7a8d}
+.s-rng{flex:1;accent-color:#5dade2}
+.s-vals{display:flex;justify-content:space-between;margin-top:2px}
+.s-c{font-size:.72rem;color:#5dade2;font-family:'JetBrains Mono',monospace}
+.s-m{font-size:.72rem;color:#af7ac5;font-family:'JetBrains Mono',monospace}
+.s-c small,.s-m small{opacity:.6;font-size:.62rem}
+.rp{background:linear-gradient(135deg,#162640,#151f30);border-radius:10px;border:1px solid rgba(93,173,226,.12);padding:14px;margin-top:10px}
+.rp h2{font-size:.88rem;color:#5dade2;margin-bottom:8px;text-align:center}
+.rg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+@media(max-width:600px){.rg{grid-template-columns:1fr}}
+.rc{background:rgba(0,0,0,.22);border-radius:7px;padding:10px;text-align:center}
+.rc .rw{font-size:.66rem;color:#6b7a8d;text-transform:uppercase;letter-spacing:.7px}
+.rc .ra{font-family:'JetBrains Mono',monospace;font-size:1.3rem;font-weight:700;margin:3px 0}
+.rc .rd{font-size:.64rem;color:#6b7a8d}
+.sr3{display:grid;grid-template-columns:1fr auto auto;gap:8px;padding:2px 0;font-size:.74rem;border-bottom:1px solid rgba(255,255,255,.03)}
+</style>
+</head>
+<body>
+<div class="hdr">
+  <h1>Budget Familial — Cédric & Maura</h1>
+  <p>Simulateur PWA • Grille Meaux 2024/2025 • Sources : CAF, Familles Rurales, CSF, INSEE, ADEME</p>
+</div>
+<div class="g" id="app"></div>
+<div class="rp" id="result"></div>
+
+<script>
+// ═══════════ DONNÉES DE RÉFÉRENCE ═══════════
+const GRID=[
+{l:"0-300",n:0,x:300,c:1,e:1.9,lo:6.8,a:.9},{l:"301-400",n:301,x:400,c:1.6,e:1.95,lo:8.4,a:1.1},
+{l:"401-500",n:401,x:500,c:2.2,e:2,lo:10,a:1.2},{l:"501-600",n:501,x:600,c:2.8,e:2.1,lo:11.5,a:1.4},
+{l:"601-700",n:601,x:700,c:3.4,e:2.15,lo:13.1,a:1.5},{l:"701-800",n:701,x:800,c:3.7,e:2.2,lo:14.6,a:1.7},
+{l:"801-900",n:801,x:900,c:4.1,e:2.3,lo:16.2,a:1.8},{l:"901-1000",n:901,x:1000,c:4.4,e:2.35,lo:17.8,a:2},
+{l:"1001-1100",n:1001,x:1100,c:4.8,e:2.4,lo:19.4,a:2.2},{l:"1101-1200",n:1101,x:1200,c:5.2,e:2.45,lo:20.9,a:2.3},
+{l:"1201-1500",n:1201,x:1500,c:5.8,e:2.5,lo:22.5,a:2.5},{l:">1500",n:1501,x:99999,c:6.1,e:2.55,lo:24.2,a:2.7}
+];
+const SEM=36;
+let uid=0;
+
+// ═══════════ STATE ═══════════
+const S={
+  salC:2200, salM:2700, af:345,
+  revSupp:[{id:++uid,label:"Cours boxe / formations",montant:150,type:"Régulier"}],
+  qf:923,
+  nbE:3, jCant:4, jEtude:4, jCentre:1, vetE:650, cadE:299,
+  loyerCC:1200, assurHabCom:25, energieCom:250, eauCom:55, internetCom:35, alim:1170,
+  splitLoyer:35, splitAlim:35, splitEnergie:35, splitEnfants:0,
+  studioCr:[{id:++uid,label:"Crédit immobilier studio",montant:550}],
+  studioCh:[{id:++uid,label:"Taxe foncière (mens.)",montant:60},{id:++uid,label:"Assurance habitation",montant:5},{id:++uid,label:"Électricité Alpiq HC/HP",montant:15}],
+  creditsC:[{id:++uid,label:"Crédit consommation",montant:200}],
+  assurAutoC:30, carbuC:0, telC:20, abosC:35,
+  assurAutoM:45, carbuM:120, entretienM:30, telM:20, abosM:15,
+  autresM:[],
+  epargne:[]
+};
+
+const fmt=n=>Math.round(n).toLocaleString("fr-FR");
+const cFor=v=>v>=300?"#27ae60":v>=150?"#e67e22":"#c0392b";
+
+function getTr(){return GRID.find(t=>S.qf>=t.n&&S.qf<=t.x)||GRID[GRID.length-1]}
+function sumList(arr){return arr.reduce((s,i)=>s+i.montant,0)}
+
+// ═══════════ RENDER HELPERS ═══════════
+function sec(id,title,icon,color,tag,body){
+  return `<div class="sec" style="border-left-color:${color}">
+    <div class="sec-h" onclick="toggle('${id}')"><span class="sec-i">${icon}</span><h2 style="color:${color}">${title}</h2>
+    ${tag?`<span class="sec-tag" style="background:${color}22;color:${color}">${tag}`:""}</span><span class="tog" id="tog-${id}">▾</span></div>
+    <div class="sec-b" id="body-${id}">${body}</div></div>`;
+}
+function row(label,input){return `<div class="fr"><span class="fl">${label}</span><span class="fv">${input}</span></div>`}
+function ni(key,step=1,suf="€"){return `<input type="number" class="ni" value="${S[key]}" data-key="${key}" step="${step}" onchange="upd(this)"><span class="afx">${suf}</span>`}
+function ref(t){return `<div class="ref">📊 ${t}</div>`}
+
+function dynList(arrKey,fields,addLabel){
+  const arr=S[arrKey];
+  let h=arr.map(item=>{
+    let cols=fields.map(f=>{
+      if(f.type==="text") return `<label class="dl-f"><span class="dl-l">${f.label}</span><input type="text" class="dl-txt" value="${item[f.key]}" data-arr="${arrKey}" data-id="${item.id}" data-fk="${f.key}" onchange="upArr(this)"></label>`;
+      if(f.type==="select") return `<label class="dl-f"><span class="dl-l">${f.label}</span><select class="dl-sel" data-arr="${arrKey}" data-id="${item.id}" data-fk="${f.key}" onchange="upArr(this)">${f.opts.map(o=>`<option${o===item[f.key]?" selected":""}>${o}</option>`).join("")}</select></label>`;
+      return `<label class="dl-f"><span class="dl-l">${f.label}</span><input type="number" class="ni ni-sm" value="${item[f.key]}" data-arr="${arrKey}" data-id="${item.id}" data-fk="${f.key}" step="${f.step||1}" onchange="upArr(this)"><span class="afx">${f.suf||""}</span></label>`;
+    }).join("");
+    return `<div class="dl-r">${cols}<button class="dl-rm" onclick="rmItem('${arrKey}',${item.id})">✕</button></div>`;
+  }).join("");
+  h+=`<button class="dl-add" onclick="addItem('${arrKey}')">+ ${addLabel}</button>`;
+  return h;
+}
+
+function splitSlider(key,label,icon,totalAmount){
+  const v=S[key], cP=Math.round(totalAmount*v/100), mP=Math.round(totalAmount-cP);
+  return `<div class="srow"><div class="s-top"><span>${icon}</span><span class="s-lbl">${label}</span><span class="s-tot">${fmt(totalAmount)} €</span></div>
+    <div class="s-ctrl"><span class="s-w">C</span><input type="range" class="s-rng" min="0" max="100" step="5" value="${v}" data-key="${key}" oninput="upd(this)"><span class="s-w">M</span></div>
+    <div class="s-vals"><span class="s-c">${fmt(cP)} € <small>(${v}%)</small></span><span class="s-m">${fmt(mP)} € <small>(${100-v}%)</small></span></div></div>`;
+}
+
+// ═══════════ ITEM MANAGEMENT ═══════════
+const TEMPLATES={
+  revSupp:{label:"Nouveau revenu",montant:0,type:"Régulier"},
+  studioCr:{label:"Crédit",montant:0},
+  studioCh:{label:"Charge",montant:0},
+  creditsC:{label:"Crédit",montant:0},
+  autresM:{label:"Charge",montant:0},
+  epargne:{label:"Épargne",montant:50,type:"Livret A"},
+};
+
+window.addItem=function(arrKey){S[arrKey].push({id:++uid,...TEMPLATES[arrKey]});render()};
+window.rmItem=function(arrKey,id){S[arrKey]=S[arrKey].filter(i=>i.id!==id);render()};
+window.upArr=function(el){
+  const arr=S[el.dataset.arr],id=+el.dataset.id,fk=el.dataset.fk;
+  const item=arr.find(i=>i.id===id);
+  if(item) item[fk]=el.type==="number"?parseFloat(el.value)||0:el.value;
+  render();
+};
+window.upd=function(el){
+  S[el.dataset.key]=parseFloat(el.value)||0;
+  render();
+};
+window.toggle=function(id){
+  const b=document.getElementById("body-"+id),t=document.getElementById("tog-"+id);
+  b.classList.toggle("hid");t.textContent=b.classList.contains("hid")?"▸":"▾";
+};
+window.preset=function(p){
+  const revC=S.salC+sumList(S.revSupp), revM=S.salM+S.af, tot=revC+revM;
+  if(p==="3565"){S.splitLoyer=35;S.splitAlim=35;S.splitEnergie=35;S.splitEnfants=0}
+  if(p==="4060"){S.splitLoyer=40;S.splitAlim=40;S.splitEnergie=40;S.splitEnfants=0}
+  if(p==="5050"){S.splitLoyer=50;S.splitAlim=50;S.splitEnergie=50;S.splitEnfants=50}
+  if(p==="prop"){const pc=tot>0?Math.round(revC/tot*100/5)*5:50;S.splitLoyer=pc;S.splitAlim=pc;S.splitEnergie=pc;S.splitEnfants=pc}
+  render();
+};
+
+// ═══════════ MAIN RENDER ═══════════
+function render(){
+  const tr=getTr();
+  const revC=S.salC+sumList(S.revSupp), revM=S.salM+S.af;
+
+  const cantM=S.nbE*S.jCant*SEM*tr.c/12, etudM=S.nbE*S.jEtude*SEM*tr.e/12;
+  const centrM=S.nbE*S.jCentre*SEM*tr.lo/12, vetM=S.nbE*S.vetE/12, cadM=S.nbE*S.cadE/12;
+  const totEnfM=cantM+etudM+centrM+vetM+cadM;
+
+  const totStCr=sumList(S.studioCr), totStCh=sumList(S.studioCh), totStudio=totStCr+totStCh;
+  const totCrC=sumList(S.creditsC), totPersoC=totCrC+S.assurAutoC+S.carbuC+S.telC+S.abosC;
+  const totFixesC=totStudio+totPersoC;
+
+  const totVehM=S.assurAutoM+S.carbuM+S.entretienM, totAutM=sumList(S.autresM);
+  const totPersoM=totVehM+S.telM+S.abosM+totAutM;
+
+  const energieTot=S.energieCom+S.eauCom+S.internetCom+S.assurHabCom;
+  const loyC=S.loyerCC*S.splitLoyer/100, loyM=S.loyerCC-loyC;
+  const aliC=S.alim*S.splitAlim/100, aliM=S.alim-aliC;
+  const eneC=energieTot*S.splitEnergie/100, eneM=energieTot-eneC;
+  const enfC=totEnfM*S.splitEnfants/100, enfM=totEnfM-enfC;
+  const totComC=loyC+aliC+eneC+enfC, totComM=loyM+aliM+eneM+enfM;
+
+  const totEp=sumList(S.epargne);
+  const resteC=revC-totFixesC-totComC-totEp, resteM=revM-totPersoM-totComM;
+  const resteTot=resteC+resteM, tauxEff=(S.loyerCC/(revC+revM)*100);
+
+  const revSuppFields=[
+    {key:"label",label:"Libellé",type:"text"},{key:"montant",label:"Montant",type:"number",suf:"€",step:10},
+    {key:"type",label:"Type",type:"select",opts:["Régulier","Variable","Remb. frais","CET","Prime"]}
+  ];
+  const creditF=[{key:"label",label:"Libellé",type:"text"},{key:"montant",label:"Mensualité",type:"number",suf:"€",step:10}];
+  const chargeF=[{key:"label",label:"Libellé",type:"text"},{key:"montant",label:"Mensuel",type:"number",suf:"€",step:5}];
+  const epF=[
+    {key:"label",label:"Libellé",type:"text"},{key:"montant",label:"Mensuel",type:"number",suf:"€",step:10},
+    {key:"type",label:"Type",type:"select",opts:["Livret A","LEP","PEL","Assurance vie","PEE","CET","Autre"]}
+  ];
+
+  document.getElementById("app").innerHTML=[
+
+    // REVENUS
+    sec("rev","Revenus mensuels","💰","#27ae60","",
+      row("Cédric — salaire net",ni("salC",50))+
+      row("Maura — salaire net",ni("salM",50))+
+      row("Allocations familiales",ni("af",5))+
+      ref("Barème CAF avril 2025, tranche 1")+
+      `<div class="sep"></div><div class="cat">Revenus suppl. Cédric :</div>`+
+      dynList("revSupp",revSuppFields,"Revenu")+
+      `<div class="sep"></div>`+
+      `<div class="tot"><span>Total Cédric</span><span>${fmt(revC)} €</span></div>`+
+      `<div class="tot"><span>Total Maura</span><span>${fmt(revM)} €</span></div>`+
+      `<div class="tot"><span>Total foyer</span><span>${fmt(revC+revM)} €</span></div>`
+    ),
+
+    // QF + ENFANTS
+    sec("qf","QF CAF & Tarifs & Enfants","🏫","#2980b9","",
+      row("Quotient familial CAF",ni("qf",10))+
+      `<div class="ta">Tranche : <b>${tr.l}</b></div>`+
+      `<div class="tg"><div class="tc"><div class="tv">${tr.c.toFixed(2)}€</div><div class="tl">Cantine</div></div><div class="tc"><div class="tv">${tr.e.toFixed(2)}€</div><div class="tl">Étude</div></div><div class="tc"><div class="tv">${tr.lo.toFixed(2)}€</div><div class="tl">Centre merc.</div></div><div class="tc"><div class="tv">${tr.a.toFixed(2)}€</div><div class="tl">Acc. soir</div></div></div>`+
+      ref("Grille tarifaire officielle Ville de Meaux 2024/2025")+`<div class="sep"></div>`+
+      row("Nombre d'enfants",ni("nbE",1,""))+
+      row("Jours cantine / sem.",ni("jCant",1,""))+
+      row("Soirs étude / sem.",ni("jEtude",1,""))+
+      row("Jours centre loisirs / sem.",ni("jCentre",1,""))+
+      row("Vêtements / enfant / an",ni("vetE",10))+ref("Baromètre textile 2025 (400-650 €/an/enfant)")+
+      row("Cadeaux / enfant / an",ni("cadE",10))+ref("Kidexpo 2024 (Noël ~137 € + anniv + divers)")+
+      `<div class="sb"><div class="sr"><span>Cantine</span><span class="mono">${fmt(cantM)} €</span></div><div class="sr"><span>Études</span><span class="mono">${fmt(etudM)} €</span></div><div class="sr"><span>Centre loisirs</span><span class="mono">${fmt(centrM)} €</span></div><div class="sr"><span>Vêtements</span><span class="mono">${fmt(vetM)} €</span></div><div class="sr"><span>Cadeaux</span><span class="mono">${fmt(cadM)} €</span></div><div class="st"><span>Total enfants / mois</span><span>${fmt(totEnfM)} €</span></div></div>`
+    ),
+
+    // STUDIO
+    sec("studio","Studio Nanteuil-lès-Meaux","🏢","#7f8c8d","Cédric · Inoccupé",
+      `<div class="cat">Crédits studio :</div>`+dynList("studioCr",creditF,"Crédit")+`<div class="sep"></div>`+
+      `<div class="cat">Charges studio :</div>`+dynList("studioCh",chargeF,"Charge")+
+      `<div class="sb"><div class="sr"><span>Crédits</span><span class="mono">${fmt(totStCr)} €</span></div><div class="sr"><span>Charges</span><span class="mono">${fmt(totStCh)} €</span></div><div class="st"><span>Total studio / mois</span><span>${fmt(totStudio)} €</span></div></div>`
+    ),
+
+    // PERSO CÉDRIC
+    sec("persoC","Charges perso Cédric","📋","#c0392b","Hors studio",
+      `<div class="cat">Crédits :</div>`+dynList("creditsC",creditF,"Crédit")+`<div class="sep"></div>`+
+      `<div class="cat">Véhicule :</div>`+
+      row("Assurance auto",ni("assurAutoC",1))+row("Carburant",ni("carbuC",10))+`<div class="sep"></div>`+
+      row("Téléphone",ni("telC",1))+row("Abonnements",ni("abosC",1))+
+      `<div class="sb"><div class="sr"><span>Crédits</span><span class="mono">${fmt(totCrC)} €</span></div><div class="sr"><span>Véhicule</span><span class="mono">${fmt(S.assurAutoC+S.carbuC)} €</span></div><div class="sr"><span>Tél.+abos</span><span class="mono">${fmt(S.telC+S.abosC)} €</span></div><div class="st"><span>Total perso</span><span>${fmt(totPersoC)} €</span></div></div>`+
+      `<div class="tot"><span>TOTAL FIXES CÉDRIC</span><span>${fmt(totFixesC)} €</span></div>`
+    ),
+
+    // PERSO MAURA
+    sec("persoM","Charges perso Maura","👩‍⚕️","#8e44ad","Perso",
+      `<div class="cat">Véhicule :</div>`+
+      row("Assurance auto",ni("assurAutoM",1))+row("Carburant",ni("carbuM",10))+
+      ref("Prix moyen carburant 2025 : ~1,70 €/L (Insee)")+
+      row("Entretien (lissé)",ni("entretienM",5))+`<div class="sep"></div>`+
+      row("Téléphone",ni("telM",1))+row("Abonnements",ni("abosM",1))+`<div class="sep"></div>`+
+      `<div class="cat">Autres :</div>`+dynList("autresM",chargeF,"Charge")+
+      `<div class="sb"><div class="sr"><span>Véhicule</span><span class="mono">${fmt(totVehM)} €</span></div><div class="sr"><span>Tél.+abos</span><span class="mono">${fmt(S.telM+S.abosM)} €</span></div>${totAutM>0?`<div class="sr"><span>Autres</span><span class="mono">${fmt(totAutM)} €</span></div>`:""}<div class="st"><span>Total perso Maura</span><span>${fmt(totPersoM)} €</span></div></div>`
+    ),
+
+    // LOGEMENT COMMUN
+    sec("com","Logement commun — Montants","🏠","#e67e22","Commun",
+      row("Loyer CC",ni("loyerCC",50))+row("Assurance habitation",ni("assurHabCom",1))+`<div class="sep"></div>`+
+      row("Électricité / gaz",ni("energieCom",10))+ref("ADEME/Hello Watt 2025 : élec. ~130-150€ + eau ~55€ + internet ~35€")+
+      row("Eau",ni("eauCom",5))+row("Internet",ni("internetCom",5))+`<div class="sep"></div>`+
+      row("Alimentation (5 pers., bio)",ni("alim",10))+ref("INSEE/Sofinscope 2023-25 (600-1000 €/mois 4 pers.)")
+    ),
+
+    // RÉPARTITION
+    sec("split","Répartition charges communes","⚖️","#48c9b0","C / M",
+      `<div class="spl"><h3>⚡ Préréglages</h3><div class="presets"><button class="pre" onclick="preset('3565')">35/65</button><button class="pre" onclick="preset('4060')">40/60</button><button class="pre" onclick="preset('5050')">50/50</button><button class="pre" onclick="preset('prop')">∝ revenus</button></div>`+
+      splitSlider("splitLoyer","Loyer","🏠",S.loyerCC)+
+      splitSlider("splitAlim","Alimentation","🥦",S.alim)+
+      splitSlider("splitEnergie","Énergie/eau/internet/assur.","⚡",energieTot)+
+      splitSlider("splitEnfants","Frais enfants","🎒",totEnfM)+
+      `</div>`+
+      `<div class="sb" style="margin-top:10px"><div class="sr3"><span></span><span class="mono" style="color:#5dade2">Cédric</span><span class="mono" style="color:#af7ac5">Maura</span></div><div class="sr3"><span>Loyer</span><span class="mono">${fmt(loyC)} €</span><span class="mono">${fmt(loyM)} €</span></div><div class="sr3"><span>Alimentation</span><span class="mono">${fmt(aliC)} €</span><span class="mono">${fmt(aliM)} €</span></div><div class="sr3"><span>Énergie+eau+int.</span><span class="mono">${fmt(eneC)} €</span><span class="mono">${fmt(eneM)} €</span></div><div class="sr3"><span>Enfants</span><span class="mono">${fmt(enfC)} €</span><span class="mono">${fmt(enfM)} €</span></div><div class="st"><span>Total commun</span><span>${fmt(totComC)} / ${fmt(totComM)} €</span></div></div>`
+    ),
+
+    // ÉPARGNE
+    sec("ep","Épargne mensuelle","🏦","#16a085","",
+      dynList("epargne",epF,"Ligne d'épargne")+
+      (totEp>0?`<div class="tot"><span>Total épargne</span><span>${fmt(totEp)} €</span></div>`:`<div style="font-size:.72rem;color:#6b7a8d;padding:4px 0">Aucune épargne programmée</div>`)
+    ),
+
+  ].join("");
+
+  // RÉSULTAT
+  document.getElementById("result").innerHTML=`<h2>💡 Reste à vivre mensuel</h2><div class="rg">
+    <div class="rc"><div class="rw">Cédric</div><div class="ra" style="color:${cFor(resteC)}">${fmt(resteC)} €</div><div class="rd">Rev. ${fmt(revC)} − Studio ${fmt(totStudio)} − Perso ${fmt(totPersoC)} − Com. ${fmt(Math.round(totComC))}${totEp>0?` − Ép. ${fmt(totEp)}`:""}</div></div>
+    <div class="rc"><div class="rw">Maura</div><div class="ra" style="color:${cFor(resteM)}">${fmt(resteM)} €</div><div class="rd">Rev. ${fmt(revM)} − Perso ${fmt(totPersoM)} − Com. ${fmt(Math.round(totComM))}</div></div>
+    <div class="rc"><div class="rw">Foyer</div><div class="ra" style="color:${cFor(resteTot/2)}">${fmt(resteTot)} €</div><div class="rd">Taux d'effort logement : ${tauxEff.toFixed(1)}%</div></div>
+  </div>`;
+}
+
+render();
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js");
+</script>
+</body>
+</html>

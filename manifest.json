@@ -1,0 +1,11 @@
+{
+  "name": "Budget Familial — Cédric & Maura",
+  "short_name": "Budget",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0c1320",
+  "theme_color": "#5dade2",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
